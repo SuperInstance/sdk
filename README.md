@@ -14,7 +14,7 @@ const agent = fleet.spawn({ role: 'builder', gammaBudget: 0.3 });
 
 const result = await agent.execute('build a REST API');
 console.log(fleet.status());
-// → ✅ healthy, γ=0.28, η=0.15, δ=1.15
+// → { ..., conservation: { gamma: 0.01, eta: 0.01, C: 1.585, delta: 1.565, status: 'healthy' }, ... }
 ```
 
 ## Why?
@@ -57,16 +57,16 @@ const researcher = fleet.spawn({ role: 'researcher', gammaBudget: 0.2 });
 // Execute tasks — conservation is automatically enforced
 const result = await builder.execute('implement rate limiter');
 console.log(result.conservationCheck);
-// → { valid: true, delta: 1.15, status: 'healthy' }
+// → { gamma: 0.0132, eta: 0.01, C: 1.585, delta: 1.562, status: 'healthy' }
 
 // Check fleet health
 const status = fleet.status();
 console.log(status.conservation);
-// → { gamma: 0.28, eta: 0.15, C: 1.585, delta: 1.15, status: 'healthy' }
+// → { gamma: 0.0132, eta: 0.01, C: 1.585, delta: 1.562, status: 'healthy' }
 
 // Governor automatically decides what to do next
 const decision = fleet.getDecision();
-// → { action: 'release', reason: 'δ=1.15, plenty of headroom' }
+// → { action: 'spawn', reason: 'Small fleet (2 agents) with large headroom (δ=1.5618) — recommend spawning', ... }
 ```
 
 ### Wrap an Existing Agent (OpenAI, LangGraph, CrewAI)

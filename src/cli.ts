@@ -2,10 +2,10 @@
 // ─── SuperInstance CLI ───────────────────────────────────────────────────────
 //
 // Usage:
-//   npx superinstance init              — Create .superinstance/ config
-//   npx superinstance status            — Show fleet status
-//   npx superinstance check <γ> <η>     — Conservation check
-//   npx superinstance converge <n>      — Convergence rate for fleet size n
+//   npx @superinstance/sdk init              — Create .superinstance/ config
+//   npx @superinstance/sdk status            — Show fleet status
+//   npx @superinstance/sdk check <γ> <η>     — Conservation check
+//   npx @superinstance/sdk converge <n>      — Convergence rate for fleet size n
 //
 
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -22,17 +22,17 @@ function showHelp(): void {
   ${CONSERVATION_LAW}
 
   Usage:
-    npx superinstance init              Create .superinstance/ config in current project
-    npx superinstance status            Show fleet status (requires .superinstance/config.json)
-    npx superinstance check <γ> <η>     Check if γ + η ≤ C holds
-    npx superinstance converge <n>      Show convergence rate δ(n) for fleet size n
-    npx superinstance dashboard          Live fleet dashboard (press q to quit)
-    npx superinstance help              Show this help message
+    npx @superinstance/sdk init              Create .superinstance/ config in current project
+    npx @superinstance/sdk status            Show fleet status (requires .superinstance/config.json)
+    npx @superinstance/sdk check <γ> <η>     Check if γ + η ≤ C holds
+    npx @superinstance/sdk converge <n>      Show convergence rate δ(n) for fleet size n
+    npx @superinstance/sdk dashboard          Live fleet dashboard (press q to quit)
+    npx @superinstance/sdk help              Show this help message
 
   Examples:
-    npx superinstance check 0.8 0.5     Check if γ=0.8, η=0.5 conserves
-    npx superinstance converge 100      Show δ(100) — convergence at 100 agents
-    npx superinstance dashboard         Launch the live fleet dashboard
+    npx @superinstance/sdk check 0.8 0.5     Check if γ=0.8, η=0.5 conserves
+    npx @superinstance/sdk converge 100      Show δ(100) — convergence at 100 agents
+    npx @superinstance/sdk dashboard         Launch the live fleet dashboard
   `);
 }
 
@@ -70,7 +70,7 @@ function cmdInit(): void {
   console.log(`   Conservation: ${CONSERVATION_LAW}`);
   console.log(`   C = ${C.toFixed(6)}`);
   console.log(`\n   Next steps:`);
-  console.log(`   import { Fleet } from 'superinstance';`);
+  console.log(`   import { Fleet } from '@superinstance/sdk';`);
   console.log(`   const fleet = new Fleet({ name: '${config.name}' });`);
 }
 
@@ -78,7 +78,7 @@ function cmdStatus(): void {
   const configPath = join(process.cwd(), '.superinstance', 'config.json');
 
   if (!existsSync(configPath)) {
-    console.log('❌ No .superinstance/config.json found. Run `npx superinstance init` first.');
+    console.log('❌ No .superinstance/config.json found. Run `npx @superinstance/sdk init` first.');
     process.exit(1);
   }
 
@@ -107,8 +107,8 @@ function cmdCheck(gammaStr: string, etaStr: string): void {
   const eta = parseFloat(etaStr);
 
   if (isNaN(gamma) || isNaN(eta)) {
-    console.log('❌ Invalid arguments. Usage: npx superinstance check <γ> <η>');
-    console.log('   Example: npx superinstance check 0.8 0.5');
+    console.log('❌ Invalid arguments. Usage: npx @superinstance/sdk check <γ> <η>');
+    console.log('   Example: npx @superinstance/sdk check 0.8 0.5');
     process.exit(1);
   }
 
@@ -132,8 +132,8 @@ function cmdConverge(nStr: string): void {
   const n = parseInt(nStr, 10);
 
   if (isNaN(n) || n <= 0) {
-    console.log('❌ Invalid argument. Usage: npx superinstance converge <n>');
-    console.log('   Example: npx superinstance converge 100');
+    console.log('❌ Invalid argument. Usage: npx @superinstance/sdk converge <n>');
+    console.log('   Example: npx @superinstance/sdk converge 100');
     process.exit(1);
   }
 
@@ -190,15 +190,15 @@ switch (command) {
     break;
   case 'check':
     if (args.length < 3) {
-      console.log('❌ Usage: npx superinstance check <γ> <η>');
-      console.log('   Example: npx superinstance check 0.8 0.5');
+      console.log('❌ Usage: npx @superinstance/sdk check <γ> <η>');
+      console.log('   Example: npx @superinstance/sdk check 0.8 0.5');
       process.exit(1);
     }
     cmdCheck(args[1], args[2]);
     break;
   case 'converge':
     if (args.length < 2) {
-      console.log('❌ Usage: npx superinstance converge <n>');
+      console.log('❌ Usage: npx @superinstance/sdk converge <n>');
       process.exit(1);
     }
     cmdConverge(args[1]);

@@ -139,7 +139,7 @@ function createWrappedAgent(
  * Wrap an OpenAI Agents SDK agent with conservation governance.
  *
  * ```typescript
- * import { wrapOpenAI } from 'superinstance';
+ * import { wrapOpenAI } from '@superinstance/sdk';
  * const governed = wrapOpenAI(myOpenAIAgent, fleet, 'builder');
  * ```
  */
@@ -155,7 +155,7 @@ export function wrapOpenAI(
  * Wrap a LangGraph graph/agent with conservation governance.
  *
  * ```typescript
- * import { wrapLangGraph } from 'superinstance';
+ * import { wrapLangGraph } from '@superinstance/sdk';
  * const governed = wrapLangGraph(myGraph, fleet, 'researcher');
  * ```
  */
@@ -171,7 +171,7 @@ export function wrapLangGraph(
  * Wrap a CrewAI crew with conservation governance.
  *
  * ```typescript
- * import { wrapCrewAI } from 'superinstance';
+ * import { wrapCrewAI } from '@superinstance/sdk';
  * const governed = wrapCrewAI(myCrew, fleet, 'builder');
  * ```
  */
@@ -187,7 +187,7 @@ export function wrapCrewAI(
  * Wrap any agent that has an `execute(task: string) => Promise<string>` method.
  *
  * ```typescript
- * import { wrapGeneric } from 'superinstance';
+ * import { wrapGeneric } from '@superinstance/sdk';
  * const governed = wrapGeneric(myCustomAgent, fleet, 'validator');
  * ```
  */
