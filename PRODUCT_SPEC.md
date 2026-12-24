@@ -16,13 +16,13 @@ Every multi-agent framework answers "how do agents talk to each other?" None ans
 
 ### Minute 0–1: Install
 ```bash
-npm install superinstance
+npm install @superinstance/sdk
 ```
 Zero runtime dependencies. No peer deps. No native modules. Just TypeScript.
 
 ### Minute 1–2: Create a Fleet
 ```typescript
-import { Fleet } from 'superinstance';
+import { Fleet } from '@superinstance/sdk';
 
 const fleet = new Fleet({ name: 'my-fleet' });
 ```
@@ -52,7 +52,7 @@ One number tells you fleet health: δ = C − (γ + η). Positive = healthy. Neg
 
 ### Bonus: Wrap Existing Agents
 ```typescript
-import { wrapOpenAI } from 'superinstance';
+import { wrapOpenAI } from '@superinstance/sdk';
 
 const governed = wrapOpenAI(myOpenAIAgent, fleet, 'builder');
 const result = await governed.execute('Summarize this repo');
@@ -112,7 +112,7 @@ const result = await governed.execute('Summarize this repo');
 | **Governor** | PID controller. Observes γ/η state, returns throttle/release decisions |
 | **Wrappers** | Adapt existing framework agents (OpenAI, LangGraph, CrewAI) to governance |
 | **MCP Server** | Optional. Exposes fleet as MCP tools for Claude Code, Cursor, etc. |
-| **CLI** | `npx superinstance init/status/check` for quick operations |
+| **CLI** | `npx @superinstance/sdk init/status/check` for quick operations |
 
 ---
 
